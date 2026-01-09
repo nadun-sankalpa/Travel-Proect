@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigiriya Rock - Travello</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-green: #25D366;
+            --accent-light: #E8F8F5;
+            --border-color: #e0e0e0;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        html.dark-theme {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-green: #25D366;
+            --accent-light: #0d3d28;
+            --border-color: #333333;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.7);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            background: #0b6e67;
+        }
+
+        html.dark-theme nav {
+            background: #085751;
+        }
+
+        .logo {
+            display:flex;align-items:center;gap:.5rem;
+            text-decoration:none;cursor:pointer;animation: slideInLeft 0.6s ease;
+        }
+        .logo img{height:80px;display:block}
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--accent-green);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-actions{display:flex;align-items:center;gap:1rem}
+        .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.1);color:#fff;cursor:pointer;backdrop-filter:blur(4px);transition:all .2s ease}
+        .icon-btn:hover{background:rgba(255,255,255,0.2)}
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(37, 211, 102, 0.2)), url('assests/sigiriya3.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 60px;
+            animation: slideInDown 0.8s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .destination-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            align-items: start;
+        }
+
+        .destination-header img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            animation: slideInRight 0.8s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .destination-info {
+            animation: slideInLeft 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .destination-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+        }
+
+        .info-tags {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--accent-light);
+            color: var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .destination-info p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .highlights {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-green);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlights h3 {
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .highlights ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlights li {
+            color: var(--text-secondary);
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .highlights li::before {
+            content: '→';
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-right: 0.75rem;
+        }
+
+        .gallery {
+            margin: 3rem 0;
+        }
+
+        .gallery h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--accent-green);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 300px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .back-button {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            border: 2px solid var(--accent-green);
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .cta-section {
+            background: var(--bg-secondary);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta-section h3 {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-green);
+        }
+
+        .footer-subscribe{background:#f6b436;padding:1.4rem 2rem}
+        .footer-subscribe .container{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .footer-subscribe h3{font-family:'Kaushan Script',cursive;font-size:2.4rem;color:#0a2e2c}
+        .subscribe-input{display:flex;align-items:center;background:#fff;border-radius:999px;padding:0.35rem 0.5rem;box-shadow:0 10px 20px rgba(0,0,0,.12);min-width:340px}
+        .subscribe-input input{border:none;outline:none;padding:0.8rem 1rem;width:320px;border-radius:999px;font-size:0.95rem}
+        .subscribe-input button{width:44px;height:44px;border-radius:50%;border:none;background:#0b6e67;color:#fff;font-weight:700;cursor:pointer}
+
+        .site-footer{background:#0d6c66;color:#e8f5f4;position:relative}
+        .site-footer::before{content:"";position:absolute;inset:0;background:
+            linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.12) 65%, rgba(0,0,0,0.18) 100%),
+            url('/assests/footer.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            opacity:.45;filter:contrast(1.02) saturate(1.05)}
+        .footer-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:2.2rem 2rem}
+        .footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;gap:2rem}
+        .footer-brand .logo-text{font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:.6rem}
+        .footer-brand p{color:#cce9e6;margin-bottom:1rem}
+        .footer-social{display:flex;gap:.6rem}
+        .footer-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;transition:all .2s ease}
+        .footer-social a:hover{background:#fff;color:#0d6c66}
+        .footer-logo{height:54px;display:block;margin-bottom:.6rem}
+
+        .footer-col h4{color:#fff;margin-bottom:.8rem}
+        .footer-col a{display:block;color:#cce9e6;text-decoration:none;margin:.35rem 0}
+        .footer-col a:hover{color:#fff}
+
+        .footer-contact .item{display:flex;align-items:center;gap:.6rem;margin:.45rem 0}
+        .footer-contact .ico{width:36px;height:36px;border-radius:50%;background:#0b6e67;color:#fff;display:flex;align-items:center;justify-content:center}
+        .footer-contact b{color:#fff}
+
+        .footer-insta{margin-top:1.4rem}
+        .insta-row{display:flex;gap:.6rem;flex-wrap:wrap}
+        .insta-row img{width:76px;height:56px;object-fit:cover;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+
+        .footer-bottom{border-top:1px solid rgba(255,255,255,.15);text-align:center;padding:1rem 2rem;color:#cce9e6}
+
+        @media (max-width: 768px) {
+            .destination-header {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-banner h1 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo"><img src="/assests/newlogo.png" alt="Ceylon Thabrobhana logo"></a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#destinations">Destinations</a></li>
+            <li><a href="index.html#packages">Packages</a></li>
+            <li><a href="index.html#tours">Tours</a></li>
+            <li><a href="index.html#blogs">Blogs</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" title="Search">🔍</button>
+            <button class="icon-btn" title="Menu">≡</button>
+        </div>
+    </nav>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <h1>Sigiriya Rock Fortress</h1>
+    </div>
+
+    <!-- Content -->
+    <div class="content-container">
+        <a href="index.html#destinations" class="back-button">← Back to Destinations</a>
+
+        <div class="destination-header fade-in">
+            <img src="assests/sigiriya.jpg" alt="Sigiriya Rock">
+            
+            <div class="destination-info">
+                <h2>Sigiriya Rock</h2>
+                <div class="info-tags">
+                    <span class="tag">UNESCO World Heritage</span>
+                    <span class="tag">Ancient Fort</span>
+                    <span class="tag">Historical</span>
+                </div>
+                
+                <p>Sigiriya Rock, also known as the Lion Rock, is one of Sri Lanka's most iconic historical landmarks. This ancient fortress rises 200 meters above the surrounding plains and is a stunning example of ancient rock fortress architecture.</p>
+                
+                <p>Built in the 5th century by King Kashyapa I, Sigiriya features intricate mirror walls, beautiful frescoes, and remnants of an elaborate palace complex. The journey to the summit takes about 45 minutes and rewards visitors with breathtaking panoramic views.</p>
+
+                <div class="highlights">
+                    <h3>Key Highlights</h3>
+                    <ul>
+                        <li>Ancient rock fortress carved into the mountainside</li>
+                        <li>Beautiful mirror walls and ancient frescoes</li>
+                        <li>Spectacular panoramic views from the summit</li>
+                        <li>Intricate water systems and gardens</li>
+                        <li>Rich biodiversity and wildlife</li>
+                        <li>Best visited in dry season (May-September)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="gallery fade-in">
+            <h2>Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assests/sigiriya1.jpg" alt="Sigiriya View">
+                </div>
+                <div class="gallery-item">
+                    <img src="assests/sigiriya2.jpg" alt="Rock Formation">
+                </div>
+                <div class="gallery-item">
+                    <img src="assests/sigiriya4.jpg" alt="Summit View">
+                </div>
+                <div class="gallery-item">
+                    <img src="assests/sigiriya5.jpg" alt="Mirror Wall">
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section fade-in">
+            <h3>Ready to Explore Sigiriya?</h3>
+            <p>Join us on an unforgettable journey to one of the world's most spectacular ancient sites</p>
+            <a href="index.html#contact" class="back-button">Book Your Tour</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-subscribe">
+        <div class="container">
+            <h3>Subscribe Now</h3>
+            <div class="subscribe-input">
+                <input type="email" placeholder="Enter your email">
+                <button>Go</button>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html"><img src="/assests/newlogo.png" alt="logo" class="footer-logo"></a>
+                    <p>Discover the magic of Sri Lanka with our expert travel services and personalized experiences.</p>
+                    <div class="footer-social">
+                        <a href="#">f</a>
+                        <a href="#">t</a>
+                        <a href="#">i</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html#home">Home</a>
+                    <a href="index.html#destinations">Destinations</a>
+                    <a href="index.html#packages">Packages</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h4>Contact Us</h4>
+                    <div class="item"><b>Email:</b> info@ceylonthabrobhana.com</div>
+                    <div class="item"><b>Phone:</b> +94 11 2233445</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Instagram</h4>
+                    <div class="footer-insta">
+                        <div class="insta-row">
+                            <img src="/assests/ella.jpg" alt="insta">
+                            <img src="/assests/galle fort.jpg" alt="insta">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ceylon Thabrobhana - Explore Sri Lanka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.querySelector('.theme-toggle');
+            
+            if (html.classList.contains('dark-theme')) {
+                html.classList.remove('dark-theme');
+                btn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark-theme');
+                btn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        const animatedElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Particle animation
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = 560; // Hero height + nav height
+
+        let particles = [];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = 'rgba(255, 255, 255, 0.5)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.size > 0.2) this.size -= 0.01;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                if (particles[i].size <= 0.3) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        setInterval(() => {
+            if (particles.length < 100) {
+                for (let i = 0; i < 5; i++) {
+                    particles.push(new Particle());
+                }
+            }
+        }, 200);
+
+        animateParticles();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const btn = document.querySelector('.theme-toggle');
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark-theme');
+                btn.textContent = '☀️';
+            } else {
+                document.documentElement.classList.remove('dark-theme');
+                btn.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>

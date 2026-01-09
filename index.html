@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Thabrobhana - Explore Sri Lanka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .section-subtitle{
+            text-align:center;
+            color:#6b7f7e;
+            margin: 0.8rem auto 2.2rem;
+            font-size: 0.98rem;
+        }
+
+        :root {
+            /* Light Theme */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-green: #25D366;
+            --accent-light: #E8F8F5;
+            --border-color: #e0e0e0;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(6px);
+            background: rgba(15, 15, 15, 0.65);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        html.dark-theme nav {
+            background: rgba(15, 15, 15, 0.8);
+        }
+
+        .logo {
+            display:flex;align-items:center;gap:.5rem;
+            text-decoration:none;cursor:pointer;animation: slideInLeft 0.6s ease;
+        }
+        .logo img{height:80px;display:block}
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions{display:flex;align-items:center;gap:1rem}
+        .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.1);color:#fff;cursor:pointer;backdrop-filter:blur(4px);transition:all .2s ease}
+        .icon-btn:hover{background:rgba(255,255,255,0.2)}
+
+        /* Header style when scrolled to content (teal style for inner pages/sections) */
+        nav.scrolled {
+            background: #0b6e67;
+            border-bottom-left-radius: 18px;
+            border-bottom-right-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+        nav.scrolled .nav-links a { color: #ffffff; }
+        nav.scrolled .icon-btn { border-color: rgba(255,255,255,0.5); color: #ffffff; background: rgba(255,255,255,0.08); }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            nav {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 0;
+            perspective: 1200px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: absolute;
+            left: 8%;
+            top: 42%;
+            z-index: 4;
+            text-align: left;
+            color: white;
+            max-width: 520px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-content h1 { display:none; }
+
+        .hero-tag {
+            font-size: 1.4rem;
+            color: #7fd1c7;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-script {
+            font-family: 'Kaushan Script', cursive;
+            font-size: clamp(3rem, 12vw, 9rem);
+            font-weight: 400;
+            line-height: 0.9;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            white-space: nowrap;
+            color: #ffffff;
+        }
+
+        .hero-scene {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .layer { position:absolute; will-change: transform; transform-style: preserve-3d; }
+        .layer.text-layer{ left:6%; top:22%; z-index:6; }
+        .layer.stone { bottom:-5%; left:8%; width:min(45vw,520px); filter: drop-shadow(0 25px 35px rgba(0,0,0,0.6)); z-index:5; }
+        .layer.right-rock{ right:-2%; bottom:-8%; width:min(30vw,420px); filter: drop-shadow(0 25px 35px rgba(0,0,0,0.6)); z-index:4; }
+        .layer.cloud{ right:28%; top:18%; width:min(20vw,260px); opacity:.9; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); animation: cloudFloat 12s ease-in-out infinite; z-index:3; }
+        .layer.cloud.small{ right:35%; top:28%; width:min(14vw,200px); opacity:.8; animation-duration: 16s; }
+        @keyframes cloudFloat { 0%,100%{ transform: translateY(0)} 50%{ transform: translateY(-12px)} }
+        .hero-arcs{ position:absolute; right:8%; top:8%; width:min(22vw,280px); height:min(22vw,280px); z-index:3; opacity:.7; pointer-events:none }
+
+        /* Right-side solar system style orbits */
+        .solar {
+            position: absolute;
+            right: -6%;
+            top: 5%;
+            width: min(42vw, 520px);
+            height: min(70vh, 760px);
+            z-index: 3;
+            pointer-events: none;
+        }
+        .orbit {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50%;
+        }
+        .orbit.two { inset: 4% 2% 0 6%; opacity: .7; }
+        .orbit.three { inset: 10% 6% 0 12%; opacity: .55; }
+        .orbit.four { inset: 16% 10% 0 18%; opacity: .4; }
+        .orbit.five { inset: 22% 14% 0 24%; opacity: .3; }
+        .runner { position:absolute; inset:0; animation: orbit-spin 24s linear infinite; transform-origin: 50% 50%; }
+        .orbit.two .runner { animation-duration: 30s; }
+        .orbit.three .runner { animation-duration: 40s; animation-direction: reverse; }
+        .planet {
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255,255,255,0.6);
+        }
+        .planet.green { background: #72e000; }
+        .planet.white { background: #ffffff; }
+        @keyframes orbit-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-green);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--accent-green);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            animation: float 3s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            bottom: 15%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes textGlitch {
+            0%, 100% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+        }
+
+        /* Destinations Section */
+        .destinations {
+            padding: 6rem 2rem 7rem;
+            background: linear-gradient(180deg, #eaf7f6 0%, #f6fbfb 100%);
+            position: relative;
+        }
+        .destinations .decor { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+        .balloon {
+            position:absolute; width:180px; height:240px;
+            background-size:contain; background-repeat:no-repeat;
+            filter: drop-shadow(0 20px 35px rgba(0,0,0,.18));
+            animation: balloonFloat 10s ease-in-out infinite, balloonDrift 26s ease-in-out infinite;
+            opacity:.95;
+        }
+        .balloon.small{ width:140px; height:190px; animation-duration:12s, 30s; opacity:.9; }
+        .balloon.right{ right:-10px; top:10%; transform:rotate(6deg); animation-delay: 1s, 6s;} 
+        .balloon.left{ left:-10px; bottom:5%; transform:rotate(-6deg); animation-delay: 0s, 3s;} 
+        @keyframes balloonFloat { 0%,100%{ transform: translateY(0) rotate(var(--rot, 6deg)); } 50%{ transform: translateY(-26px) rotate(var(--rot, 6deg)); } }
+        @keyframes balloonDrift { 0%,100%{ margin-left:0 } 50%{ margin-left:24px } }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            margin-bottom: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        .section-title { color: #0b6e67; }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #f6b436;
+            animation: expandWidth 0.6s ease;
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100px;
+            }
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .destination-card {
+            background: transparent;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            animation: scaleIn 0.5s ease forwards;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .destination-card:nth-child(1) { animation-delay: 0s; }
+        .destination-card:nth-child(2) { animation-delay: 0.1s; }
+        .destination-card:nth-child(3) { animation-delay: 0.2s; }
+        .destination-card:nth-child(4) { animation-delay: 0.3s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            border-radius: 24px;
+        }
+
+        .destination-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 0.75rem 1.5rem 0;
+            display:flex; justify-content:center;
+        }
+
+        .card-content h3 {
+            font-size: 1.05rem;
+            margin: -22px 0 0;
+            color: #1b2b2b;
+            background: #ffffff;
+            padding: 0.75rem 1.2rem;
+            border-radius: 999px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-content p {
+            display: none;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: var(--accent-green);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card-link:hover {
+            transform: translateX(5px);
+        }
+
+        /* Why Choose Us (Recommend) */
+        .features {
+            position: relative;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #edf8f7 0%, #f8fbfb 100%);
+            overflow: hidden;
+        }
+        .why-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center}
+        .why-left h2{font-family:'Playfair Display',serif;font-size:2.4rem;line-height:1.3;color:#154443;margin-bottom:1rem}
+        .why-left h2 .accent{color:#27ae60}
+        .why-left p.lead{color:#5c7371;margin-bottom:1.5rem}
+        .why-badges{display:flex;gap:1rem;margin:1rem 0 1.25rem;flex-wrap:wrap}
+        .badge-cta{background:#ffb84d;color:#0a2e2c;border-radius:14px;padding:1.2rem 1.5rem;font-weight:700;box-shadow:0 10px 25px rgba(255,184,77,.3);display:flex;flex-direction:column;align-items:center;min-width:140px}
+        .badge-cta span.small{font-weight:600;opacity:.9;margin-top:.3rem}
+        .perk{display:flex;align-items:flex-start;gap:.8rem;margin:.6rem 0}
+        .perk .dot{width:42px;height:42px;border-radius:50%;background:#ffb84d;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(255,184,77,.35)}
+        .perk .text{color:#456765;font-size:.95rem}
+        .perk .text b{display:block;color:#154443;margin-bottom:.1rem}
+        .cta-row{display:flex;align-items:center;gap:1.25rem;margin-top:1.5rem}
+        .cta-row .cta-button{background:#27ae60;border-color:#27ae60}
+        .avatars{display:flex}
+        .avatars img{width:36px;height:36px;border-radius:50%;border:3px solid #fff;margin-left:-8px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+        .avatars img:first-child{margin-left:0}
+        .happy{color:#5c7371;font-weight:600;font-size:.9rem}
+
+        .why-right{position:relative}
+        .scene-circle{width:420px;height:420px;border-radius:50%;margin:0 auto;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.15);display:grid;place-items:center;position:relative}
+        .scene-circle .inner{width:84%;height:84%;border-radius:50%;overflow:hidden;position:relative}
+        .scene-circle .inner img{width:100%;height:100%;object-fit:cover;transform:scale(1.04)}
+        .hiker{position:absolute;bottom:-30px;right:-30px;width:460px;filter:drop-shadow(0 18px 35px rgba(0,0,0,.25))}
+        .xp-badge{position:absolute;top:-18px;right:12px;background:#ffffff;border-radius:12px;padding:.6rem .9rem;display:flex;align-items:center;gap:.5rem;box-shadow:0 10px 24px rgba(0,0,0,.15)}
+        .xp-badge .num{background:#27ae60;color:#fff;border-radius:10px;padding:.25rem .45rem;font-weight:800}
+        .plane{position:absolute;top:-40px;right:-30px;width:200px;animation:planeFly 7s ease-in-out infinite}
+        @keyframes planeFly{0%{transform:translate(0,0) rotate(6deg)}50%{transform:translate(-18px,10px) rotate(2deg)}100%{transform:translate(0,0) rotate(6deg)}}
+
+        @media(max-width: 900px){.why-grid{grid-template-columns:1fr}.scene-circle{width:320px;height:320px}.hiker{width:300px}.plane{width:120px}}
+
+        /* About Section */
+        /* Packages Section */
+        .packages{padding:6rem 2rem;background:var(--bg-primary);position:relative;overflow:hidden}
+        .packages .section-title{margin-bottom:2.5rem}
+        .packages .decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+        .packages .section-title, .packages .packages-grid{position:relative;z-index:1}
+        /* Larger balloons for packages only */
+        .packages .balloon{width:220px;height:300px}
+        .packages .balloon.small{width:170px;height:230px}
+        .packages-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+        .pkg-card{background:#fff;border-radius:22px;box-shadow:0 15px 35px rgba(0,0,0,.08);overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;border:1px solid rgba(0,0,0,.05)}
+        .pkg-card:hover{transform:translateY(-6px);box-shadow:0 20px 45px rgba(0,0,0,.12)}
+        .pkg-media{position:relative;height:260px;overflow:hidden}
+        .pkg-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+        .pkg-card:hover .pkg-media img{transform:scale(1.06)}
+        .pkg-badge{position:absolute;top:12px;left:12px;background:#0b6e67;color:#fff;padding:.4rem .75rem;border-radius:999px;font-weight:700;font-size:.85rem;box-shadow:0 6px 16px rgba(11,110,103,.35)}
+        .pkg-overlay{position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 95%);display:flex;align-items:flex-end;padding:0.9rem 1.1rem;color:#fff;font-weight:700}
+        .pkg-body{padding:1.15rem 1.15rem 1.35rem}
+        .pkg-title{font-weight:700;color:#103635;margin-bottom:.4rem;font-size:1.5rem}
+        .pkg-desc{color:#6b7f7e;font-size:.98rem;min-height:52px}
+        .pkg-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+        .price{color:#ff8a00;font-weight:800;font-size:1.5rem}
+        .price small{color:#6b7f7e;font-weight:600;font-size:.85rem;margin-left:6px}
+        .rating{color:#f6b436;font-weight:700;font-size:1rem}
+        .pkg-actions{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
+        .pkg-btn{border:2px solid #0b6e67;color:#0b6e67;background:#fff;border-radius:999px;padding:.65rem 1.25rem;font-weight:700;cursor:pointer;transition:all .2s ease;text-decoration:none}
+        .pkg-btn:hover{background:#0b6e67;color:#fff}
+
+        /* Packages responsiveness */
+        @media (max-width: 1100px){
+            .packages-grid{grid-template-columns:repeat(3,1fr)}
+        }
+        @media (max-width: 800px){
+            .packages-grid{grid-template-columns:repeat(2,1fr)}
+        }
+        @media (max-width: 520px){
+            .packages-grid{grid-template-columns:1fr}
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Contact Section */
+        .contact{padding:6rem 2rem;background:linear-gradient(180deg,#e9f7f6 0%, #f5fbfb 100%) }
+        .contact-container{max-width:1200px;margin:0 auto}
+        .contact-wrap{background:#ffffff;border-radius:22px;box-shadow:0 25px 60px rgba(0,0,0,.12);padding:2.2rem;display:grid;grid-template-columns:1.2fr 0.8fr;gap:2.2rem;position:relative;overflow:hidden}
+        
+        .contact-title{font-family:'Playfair Display',serif;font-size:2rem;color:#0d3d39;margin-bottom:1rem}
+        .contact-title .accent1{color:#27ae60;font-weight:800}
+        .contact-title .accent2{color:#f6b436;font-weight:800}
+        .contact-sub{color:#6b7f7e;margin-bottom:1.25rem}
+
+        .contact-form{background:#fff7e9;border-radius:16px;padding:1.5rem}
+        .contact-form .form-group{margin-bottom:1rem}
+        .contact-form input,.contact-form textarea{width:100%;border:1px solid #efeadf;background:#ffffff;border-radius:14px;padding:1.05rem 1.1rem;font-size:1rem;transition:all .2s ease}
+        .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:#ffd08a;box-shadow:0 0 0 3px rgba(255,208,138,.25)}
+        .contact-form textarea{min-height:160px;resize:vertical}
+        .submit-btn{display:inline-block;padding:1rem 1.6rem;background:#7fcf3a;border:none;border-radius:999px;color:#0a2e2c;font-weight:700;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease}
+        .submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(127,207,58,.35)}
+
+        .contact-right .mini{color:#6b7f7e;margin-bottom:1rem}
+        .contact-item{display:flex;align-items:center;gap:0.9rem;margin:0.8rem 0}
+        .contact-ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0b6e67;color:#fff;box-shadow:0 8px 18px rgba(11,110,103,.25)}
+        .contact-item b{color:#0d3d39}
+        .contact-traveler{position:absolute;right:.6rem;bottom:0;width:340px;filter:drop-shadow(0 16px 28px rgba(0,0,0,.22));z-index:2}
+        .contact-patch{position:absolute;right:0;bottom:0;width:300px;height:200px;background:linear-gradient(135deg,#f8a8be,#fdd1dc);border-radius:28px 28px 0 0;box-shadow:0 18px 34px rgba(248,168,190,.35);z-index:1}
+        /* Very large balloons and extras in contact */
+        .contact .decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+        .contact .contact-wrap{position:relative;z-index:1}
+        .contact .balloon{width:260px;height:360px}
+        .contact .balloon.small{width:200px;height:280px}
+        .contact .balloon.tiny{width:140px;height:190px;opacity:.9}
+        .contact .sparkle{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(37,211,102,.5);filter:blur(0.2px);animation: float 3.6s ease-in-out infinite}
+        @media(max-width: 950px){.contact-wrap{grid-template-columns:1fr}.contact-traveler{position:static;width:200px;margin-top:1rem}.contact-patch{display:none}}
+
+        /* Footer (Subscribe + Rich Footer) */
+        .footer-subscribe{background:#f6b436;padding:1.4rem 2rem}
+        .footer-subscribe .container{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .footer-subscribe h3{font-family:'Kaushan Script',cursive;font-size:2.4rem;color:#0a2e2c}
+        .subscribe-input{display:flex;align-items:center;background:#fff;border-radius:999px;padding:0.35rem 0.5rem;box-shadow:0 10px 20px rgba(0,0,0,.12);min-width:340px}
+        .subscribe-input input{border:none;outline:none;padding:0.8rem 1rem;width:320px;border-radius:999px;font-size:0.95rem}
+        .subscribe-input button{width:44px;height:44px;border-radius:50%;border:none;background:#0b6e67;color:#fff;font-weight:700;cursor:pointer}
+
+        .site-footer{background:#0d6c66;color:#e8f5f4;position:relative}
+        .site-footer::before{content:"";position:absolute;inset:0;background:
+            linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.12) 65%, rgba(0,0,0,0.18) 100%),
+            url('/assests/footer.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            opacity:.45;filter:contrast(1.02) saturate(1.05)}
+        .footer-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:2.2rem 2rem}
+        .footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;gap:2rem}
+        .footer-brand .logo-text{font-size:1.8rem;font-weight:800;color:#fff;margin-bottom:.6rem}
+        .footer-brand p{color:#cce9e6;margin-bottom:1rem}
+        .footer-social{display:flex;gap:.6rem}
+        .footer-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;transition:all .2s ease}
+        .footer-social a:hover{background:#fff;color:#0d6c66}
+        .footer-logo{height:54px;display:block;margin-bottom:.6rem}
+
+        .footer-col h4{color:#fff;margin-bottom:.8rem}
+        .footer-col a{display:block;color:#cce9e6;text-decoration:none;margin:.35rem 0}
+        .footer-col a:hover{color:#fff}
+
+        .footer-contact .item{display:flex;align-items:center;gap:.6rem;margin:.45rem 0}
+        .footer-contact .ico{width:36px;height:36px;border-radius:50%;background:#0b6e67;color:#fff;display:flex;align-items:center;justify-content:center}
+        .footer-contact b{color:#fff}
+
+        .footer-insta{margin-top:1.4rem}
+        .insta-row{display:flex;gap:.6rem;flex-wrap:wrap}
+        .insta-row img{width:76px;height:56px;object-fit:cover;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+
+        .footer-bottom{border-top:1px solid rgba(255,255,255,.15);text-align:center;padding:1rem 2rem;color:#cce9e6}
+
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Particles Background */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo"><img src="/assests/newlogo.png" alt="Ceylon Thabrobhana logo"></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#tours">Tours</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="icon-btn" title="Search">🔍</button>
+            <button class="icon-btn" title="Menu">≡</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="/assests/background.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <p>The Safety of our customers at all stages</p>
+            <a href="#destinations" class="cta-button">Get In Touch</a>
+        </div>
+
+        <svg class="hero-arcs" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 280 C120 200, 180 120, 280 20" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+            <path d="M40 280 C140 200, 200 120, 300 20" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        </svg>
+
+        <div class="hero-scene" id="heroScene">
+            <div class="layer text-layer" data-depth="55">
+                <div class="hero-tag">Explore</div>
+                <div class="hero-script">Sri Lanka</div>
+            </div>
+            <img class="layer stone" src="https://pngimg.com/uploads/rock/rock_PNG16990.png" alt="stone" data-depth="45" />
+            <img class="layer right-rock" src="https://pngimg.com/uploads/rock/rock_PNG16866.png" alt="right rock" data-depth="30" />
+            <img class="layer cloud" src="https://pngimg.com/uploads/cloud/cloud_PNG16.png" alt="cloud" data-depth="90" />
+            <img class="layer cloud small" src="https://pngimg.com/uploads/cloud/cloud_PNG16.png" alt="cloud" data-depth="100" />
+        </div>
+
+        <div class="solar" aria-hidden="true">
+            <div class="orbit one"><div class="runner"><span class="planet green"></span></div></div>
+            <div class="orbit two"><div class="runner"><span class="planet white"></span></div></div>
+            <div class="orbit three"><div class="runner"></div></div>
+            <div class="orbit four"></div>
+            <div class="orbit five"></div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <h2 class="section-title">Popular Destination</h2>
+        <p class="section-subtitle">Destinations worth exploring! Here are a few popular spots.</p>
+        
+        <div class="decor">
+            <div class="balloon left" style="--rot:-6deg; background-image:url('/assests/baloon.png');"></div>
+            <div class="balloon right small" style="--rot:6deg; background-image:url('/assests/baloon.png');"></div>
+        </div>
+
+        <div class="destinations-grid">
+            <a href="sigiriya.html" class="destination-card scroll-animate">
+                <img src= "/assests/Sigiriya.jpg" alt="Sigiriya" class="card-image">
+                <div class="card-content">
+                    <h3>Sigiriya</h3>
+                </div>
+            </a>
+
+            <a href="ella.html" class="destination-card scroll-animate">
+                <img src="/assests/ella.jpg" alt="Ella Nine Arches" class="card-image">
+                <div class="card-content">
+                    <h3>Ella</h3>
+                </div>
+            </a>
+
+            <a href="galle-fort.html" class="destination-card scroll-animate">
+                <img src="/assests/galle fort.jpg" alt="Galle Fort" class="card-image">
+                <div class="card-content">
+                    <h3>Galle Fort</h3>
+                </div>
+            </a>
+
+            <a href="mirissa.html" class="destination-card scroll-animate">
+                <img src="/assests/mirissa.jpg" alt="Mirissa Beach" class="card-image">
+                <div class="card-content">
+                    <h3>Mirissa</h3>
+                </div>
+            </a>
+            <a href="colombo.html" class="destination-card scroll-animate">
+                <img src="/assests/colombo.jpg" alt="Mirissa Beach" class="card-image">
+                <div class="card-content">
+                    <h3>Colombo</h3>
+                </div>
+            </a>
+            <a href="nuwaraeliya.html" class="destination-card scroll-animate">
+                <img src="/assests/nuwaraeliya.jpg" alt="Mirissa Beach" class="card-image">
+                <div class="card-content">
+                    <h3>Nuwara Eliya</h3>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Recommend Section -->
+    <section class="features" id="why">
+        <div class="why-grid">
+            <div class="why-left">
+                <h2>We <span class="accent">Recommend</span> Beautiful Destinations Every Month</h2>
+                <p class="lead">We curate award‑winning itineraries and guides so you can explore Sri Lanka’s most iconic places safely and effortlessly.</p>
+
+                <div class="why-badges">
+                    <div class="badge-cta">
+                        <div style="font-size:1.6rem;line-height:1">24/7</div>
+                        <span class="small">Guide Support</span>
+                    </div>
+                </div>
+
+                <div class="perk">
+                    <div class="dot">🧭</div>
+                    <div class="text"><b>Trusted travel guide</b>Provides reliable information to help travelers plan efficiently and safely.</div>
+                </div>
+                <div class="perk">
+                    <div class="dot">🎯</div>
+                    <div class="text"><b>Mission & Vision</b>We connect people to positive, authentic experiences across Sri Lanka.</div>
+                </div>
+
+                <div class="cta-row">
+                    <a href="#destinations" class="cta-button">Discover More</a>
+                    <div>
+                        <div class="avatars">
+                            <img src="https://i.pravatar.cc/36?img=3" alt="avatar">
+                            <img src="https://i.pravatar.cc/36?img=5" alt="avatar">
+                            <img src="https://i.pravatar.cc/36?img=8" alt="avatar">
+                        </div>
+                        <div class="happy">3.5k Happy Customer</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-right">
+                <img class="plane" src="/assests/aeroplane.png" alt="plane"/>
+                <div class="xp-badge"><span class="num">25</span> Years of Experience</div>
+                <div class="scene-circle">
+                    <div class="inner">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&h=900&fit=crop" alt="mountain scene"/>
+                    </div>
+                </div>
+                <img class="hiker" src="/assests/hiker.png" alt="hiker"/>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <div class="decor">
+            <div class="balloon left" style="--rot:-6deg; background-image:url('/assests/baloon.png'); bottom:6%; left:-12px;"></div>
+            <div class="balloon right small" style="--rot:6deg; background-image:url('/assests/baloon.png'); top:8%; right:-12px;"></div>
+        </div>
+        <h2 class="section-title">Popular Packages</h2>
+        <div class="packages-grid">
+            <div class="pkg-card scroll-animate">
+                <div class="pkg-media">
+                    <img src="/assests/Sigiriya.jpg" alt="Sigiriya Tour">
+                    <div class="pkg-badge">4 days, 2 Nights</div>
+                    <div class="pkg-overlay">Sigiriya Tour Package</div>
+                </div>
+                <div class="pkg-body">
+                    <div class="pkg-title">$129 <small>Per Day</small></div>
+                    <p class="pkg-desc">Explore Sigiriya rock fortress, village tours and nearby temples with a local guide.</p>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="pkg-btn">Book Now</a>
+                        <div class="rating">★ ★ ★ ★ ★</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pkg-card scroll-animate">
+                <div class="pkg-media">
+                    <img src="/assests/ella.jpg" alt="Ella Tour">
+                    <div class="pkg-badge">6 days, 3 Nights</div>
+                    <div class="pkg-overlay">Ella & Highlands</div>
+                </div>
+                <div class="pkg-body">
+                    <div class="pkg-title">$79 <small>Per Day</small></div>
+                    <p class="pkg-desc">Nine Arches Bridge, Little Adam’s Peak and scenic train through tea country.</p>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="pkg-btn">Book Now</a>
+                        <div class="rating">★ ★ ★ ★ ☆</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pkg-card scroll-animate">
+                <div class="pkg-media">
+                    <img src="/assests/mirissa.jpg" alt="South Coast">
+                    <div class="pkg-badge">8 days, 3 Nights</div>
+                    <div class="pkg-overlay">South Coast Escape</div>
+                </div>
+                <div class="pkg-body">
+                    <div class="pkg-title">$59 <small>Per Day</small></div>
+                    <p class="pkg-desc">Mirissa beaches, whale watching and sunset views along the golden coast.</p>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="pkg-btn">Book Now</a>
+                        <div class="rating">★ ★ ★ ★ ★</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pkg-card scroll-animate">
+                <div class="pkg-media">
+                    <img src="/assests/galle fort.jpg" alt="Galle & Heritage">
+                    <div class="pkg-badge">4 days, 2 Nights</div>
+                    <div class="pkg-overlay">Galle Heritage Walk</div>
+                </div>
+                <div class="pkg-body">
+                    <div class="pkg-title">$75 <small>Per Day</small></div>
+                    <p class="pkg-desc">UNESCO-listed Galle Fort, colonial streets, lighthouse and boutique cafes.</p>
+                    <div class="pkg-actions">
+                        <a href="#contact" class="pkg-btn">Book Now</a>
+                        <div class="rating">★ ★ ★ ★ ☆</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="decor">
+            <div class="balloon left" style="--rot:-6deg; background-image:url('/assests/baloon.png'); bottom:6%; left:-18px;"></div>
+            <div class="balloon right" style="--rot:6deg; background-image:url('/assests/baloon.png'); top:6%; right:-18px;"></div>
+            <div class="balloon tiny" style="--rot:3deg; background-image:url('/assests/baloon.png'); top:30%; right:22%;"></div>
+            <div class="sparkle" style="left:12%; top:18%; animation-delay:.2s"></div>
+            <div class="sparkle" style="left:78%; top:26%; animation-delay:.6s"></div>
+            <div class="sparkle" style="left:64%; top:72%; animation-delay:1s"></div>
+        </div>
+        <div class="contact-container">
+            <div class="contact-wrap">
+                <div class="contact-left">
+                    <h2 class="contact-title"><span class="accent1">Reach</span> & Get in <b>Touch</b> With <span class="accent2">Us!</span></h2>
+                    <p class="contact-sub">We love to hear from you. Our friendly team is always here to chat.</p>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group"><input type="text" id="name" name="name" required placeholder="Enter Your Name"></div>
+                            <div class="form-group"><input type="email" id="email" name="email" required placeholder="Enter Email Address"></div>
+                            <div class="form-group"><input type="text" id="destination" name="destination" placeholder="Select Your Subject"></div>
+                            <div class="form-group"><textarea id="message" name="message" required placeholder="Message"></textarea></div>
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="contact-right">
+                    <h3 style="font-size:1.4rem;color:#0d3d39;margin-bottom:.6rem">Contact Us <span class="accent2">Detail</span></h3>
+                    <p class="mini">Ceylon Thabrobhana is a multi‑award‑winning strategy and content creation agency that specializes in travel marketing.</p>
+                    <div class="contact-item"><div class="contact-ico">📞</div><div><b>Phone</b><div>123 654 0214</div></div></div>
+                    <div class="contact-item"><div class="contact-ico">✉️</div><div><b>Email</b><div>travellainfo@gmail.com</div></div></div>
+                    <div class="contact-item"><div class="contact-ico">📍</div><div><b>Address</b><div>55/11 Ronin Tower, New York</div></div></div>
+                    <img class="contact-traveler" src="/assests/contact.png" alt="traveler"/>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-subscribe">
+        <div class="container">
+            <h3>Subscribe <span style="color:#0b6e67">Now!</span></h3>
+            <div class="subscribe-input">
+                <input type="email" placeholder="Email address...">
+                <button title="Subscribe">🔍</button>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img class="footer-logo" src="/assests/newlogo.png" alt="Ceylon Thabrobhana logo">
+                    <p>Ceylon Thabrobhana is a multi‑award‑winning strategy and content creation agency that specializes in travel marketing.</p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Instagram">◎</a>
+                        <a href="#" title="Twitter">𝕏</a>
+                        <a href="#" title="LinkedIn">in</a>
+                    </div>
+                    <div class="footer-insta">
+                        <div style="margin-bottom:.5rem">Follow Instagram</div>
+                        <div class="insta-row">
+                            <img src="/assests/Sigiriya.jpg" alt="insta1"><img src="/assests/ella.jpg" alt="insta2"><img src="/assests/mirissa.jpg" alt="insta3"><img src="/assests/galle fort.jpg" alt="insta4"><img src="/assests/colombo.jpg" alt="insta5">
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#pages">About us</a>
+                    <a href="#packages">Services</a>
+                    <a href="#destinations">Destinations</a>
+                    <a href="#blogs">News & Articles</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Destinations</h4>
+                    <a href="sigiriya.html">Sigiriya</a>
+                    <a href="ella.html">Ella</a>
+                    <a href="galle-fort.html">Galle Fort</a>
+                    <a href="mirissa.html">Mirissa</a>
+                </div>
+                <div class="footer-contact">
+                    <div class="item"><div class="ico">📞</div><div><b>123 654 0214</b></div></div>
+                    <div class="item"><div class="ico">✉️</div><div>travellainfo@gmail.com</div></div>
+                    <div class="item"><div class="ico">📍</div><div>55/11 Ronin Tower, New York</div></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Ceylon Thabrobhana — All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                destination: document.getElementById('destination').value,
+                message: document.getElementById('message').value
+            };
+
+            console.log('Form submitted:', formData);
+            alert('Thank you for your interest! We will contact you shortly.');
+            this.reset();
+        });
+
+        // Particle Effect
+        function createParticles() {
+            const particleCount = 15;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `rgba(37, 211, 102, ${Math.random() * 0.5 + 0.2})`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${Math.random() * 3 + 2}s ease-in-out infinite`;
+                document.body.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Navbar scroll effect: turn header teal when below hero
+        (function(){
+            const nav = document.querySelector('nav');
+            const hero = document.querySelector('.hero');
+            const updateNav = () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const heroBottom = hero ? hero.offsetTop + hero.offsetHeight - 10 : 120;
+                const scrolled = scrollTop >= heroBottom;
+                nav.classList.toggle('scrolled', scrolled);
+                nav.style.boxShadow = scrolled ? 'var(--shadow-sm)' : 'none';
+            };
+            window.addEventListener('scroll', updateNav);
+            window.addEventListener('resize', updateNav);
+            updateNav();
+        })();
+
+        // Parallax for hero layers (text, rocks, clouds)
+        (function(){
+            const scene = document.getElementById('heroScene');
+            if(!scene) return;
+            const layers = scene.querySelectorAll('.layer');
+            const apply = (xr, yr)=>{
+                layers.forEach(el=>{
+                    const depth = parseFloat(el.getAttribute('data-depth')||'40');
+                    const tx = -xr * depth;
+                    const ty = -yr * depth;
+                    el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+                });
+            };
+            scene.addEventListener('mousemove', (e)=>{
+                const r = scene.getBoundingClientRect();
+                const xr = (e.clientX - r.left)/r.width - 0.5;
+                const yr = (e.clientY - r.top)/r.height - 0.5;
+                apply(xr, yr);
+            });
+            window.addEventListener('scroll', ()=>{
+                const r = scene.getBoundingClientRect();
+                const vis = Math.max(0, Math.min(1, 1 - Math.abs(r.top)/(window.innerHeight||r.height)));
+                apply(0.08*vis, -0.04*vis);
+            });
+        })();
+    </script>
+</body>
+</html>
